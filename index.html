@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>vidstudio</title>
+  <meta name="theme-color" content="#14171c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="vidstudio" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="claude:search" content="A video editor that runs in the browser. Import clips, photos and audio, arrange them on a multi-track timeline with keyframes, text styles and filters, then export an MP4. Dark layout in the style of mobile video editors such as CapCut." />
+  <script type="module" crossorigin src="./assets/index-BvHYEVgi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C5eEZQKz.css">
+</head>
+<body>
+  <header id="bar">
+    <strong class="logo">vidstudio</strong>
+    <span class="grow"></span>
+    <select id="ratio" title="Project size">
+      <option value="1080x1920">9:16</option>
+      <option value="1920x1080">16:9</option>
+      <option value="1080x1080">1:1</option>
+    </select>
+    <button id="new-project" title="Start a new empty project">New</button>
+    <button id="export" class="primary">Export</button>
+  </header>
+  <main>
+    <aside id="library">
+      <nav id="tabs">
+        <button data-tab="media" class="on">Media</button>
+        <button data-tab="text">Text</button>
+        <button data-tab="filters">Filters</button>
+        <button data-tab="transitions">Transitions</button>
+        <button data-tab="captions">Captions</button>
+        <button data-tab="voice">Voice</button>
+        <button data-tab="templates">Templates</button>
+        <button data-tab="music">Music</button>
+      </nav>
+      <div id="tab-media" class="tab">
+        <label class="btn wide">+ Import<input id="file" type="file" accept="video/*,audio/*,image/*" multiple hidden /></label>
+        <div id="assets"><p class="hint">Import videos, photos or audio. Click one to add it to the timeline.</p></div>
+      </div>
+      <div id="tab-filters" class="tab" hidden>
+        <p class="hint" id="fx-hint">Select a video clip, then click a look.</p>
+        <div id="fx-grid"></div>
+      </div>
+      <div id="tab-transitions" class="tab" hidden>
+        <p class="hint" id="tr-hint">Select a video clip that touches the one before it, then click a transition.</p>
+        <div id="tr-grid"></div>
+      </div>
+      <div id="tab-captions" class="tab" hidden>
+        <p class="hint">Select a video or audio clip with speech, then make captions. They appear as text clips on a Captions track, which you can edit like any text.</p>
+        <button id="make-captions" class="wide primary">Make captions</button>
+        <p class="hint" id="cap-status"></p>
+      </div>
+      <div id="tab-voice" class="tab" hidden>
+        <p class="hint">Record your voice over the timeline. It starts at the playhead and the video plays while you talk.</p>
+        <button id="rec" class="wide primary">Start recording</button>
+        <p class="hint" id="rec-status"></p>
+      </div>
+      <div id="tab-templates" class="tab" hidden>
+        <p class="hint">Text layouts that start at the playhead. Double-click the text in the inspector to change the words.</p>
+        <div id="tpl-list"></div>
+      </div>
+      <div id="tab-music" class="tab" hidden>
+        <p class="hint">Original background music made by the editor itself, free to use. Each one is 30 seconds and goes on an audio track at the playhead.</p>
+        <div id="music-list"></div>
+      </div>
+      <div id="tab-text" class="tab" hidden>
+        <button class="wide" data-text="Default text">Default text</button>
+        <button class="wide" data-text="title">Title</button>
+        <button class="wide" data-text="subtitle">Subtitle</button>
+        <button class="wide" data-text="caption">Caption</button>
+        <h5 class="sect">Styles</h5>
+        <button class="wide" data-text="Sticker">Sticker</button>
+        <button class="wide" data-text="Neon">Neon</button>
+        <button class="wide" data-text="Gold">Gold</button>
+        <button class="wide" data-text="Pop">Pop</button>
+        <button class="wide" data-text="Lower third">Lower third</button>
+      </div>
+    </aside>
+    <section id="stage">
+      <canvas id="preview" width="1080" height="1920"></canvas>
+      <div id="transport">
+        <span id="clock">0:00.0 / 0:00.0</span>
+        <button id="play" class="round">Play</button>
+      </div>
+    </section>
+    <aside id="inspector"><p class="hint">Select a clip to edit it.</p></aside>
+  </main>
+  <section id="timeline">
+    <div id="tl-tools">
+      <button id="undo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+      <button id="redo" title="Redo (Shift+Ctrl/Cmd+Z)">Redo</button>
+      <span class="sep"></span>
+      <button id="split" title="Split at playhead (S)">Split</button>
+      <button id="del" title="Delete (Del)">Delete</button>
+      <span class="grow"></span>
+      <label>Zoom <input id="zoom" type="range" min="20" max="300" value="80" /></label>
+    </div>
+    <div id="tl-scroll">
+      <div id="ruler"></div>
+      <div id="tracks"></div>
+      <div id="playhead"></div>
+    </div>
+  </section>
+  <div id="toast" hidden></div>
+</body>
+</html>
