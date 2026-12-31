@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="claude:search" content="A video editor that runs in the browser. Import clips, photos and audio, arrange them on a multi-track timeline with keyframes, text styles and filters, then export an MP4. Dark layout in the style of mobile video editors such as CapCut." />
-  <script type="module" crossorigin src="./assets/index-BG4Y1nip.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CoTl5nsq.css">
+  <script type="module" crossorigin src="./assets/index-BFAH_pMY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-WRcY6c50.css">
 </head>
 <body>
   <header id="bar">
@@ -31,6 +31,7 @@
       <nav id="tabs">
         <button data-tab="media" class="on">Media</button>
         <button data-tab="text">Text</button>
+        <button data-tab="stickers">Stickers</button>
         <button data-tab="filters">Filters</button>
         <button data-tab="transitions">Transitions</button>
         <button data-tab="captions">Captions</button>
@@ -41,6 +42,10 @@
       <div id="tab-media" class="tab">
         <label class="btn wide">+ Import<input id="file" type="file" accept="video/*,audio/*,image/*" multiple hidden /></label>
         <div id="assets"><p class="hint">Import videos, photos or audio. Click one to add it to the timeline.</p></div>
+      </div>
+      <div id="tab-stickers" class="tab" hidden>
+        <p class="hint">Tap one to put it at the playhead. Then change its colour, size, place and animation.</p>
+        <div id="stk-grid"></div>
       </div>
       <div id="tab-filters" class="tab" hidden>
         <p class="hint" id="fx-hint">Select a video clip, then click a look.</p>
