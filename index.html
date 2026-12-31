@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="claude:search" content="A video editor that runs in the browser. Import clips, photos and audio, arrange them on a multi-track timeline with keyframes, text styles and filters, then export an MP4. Dark layout in the style of mobile video editors such as CapCut." />
-  <script type="module" crossorigin src="./assets/index-18kVf23c.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-WRcY6c50.css">
+  <script type="module" crossorigin src="./assets/index-C2tvGbXq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dr1LjULc.css">
 </head>
 <body>
   <header id="bar">
@@ -66,7 +66,7 @@
         <p class="hint" id="rec-status"></p>
       </div>
       <div id="tab-templates" class="tab" hidden>
-        <p class="hint">Text layouts that start at the playhead. Double-click the text in the inspector to change the words.</p>
+        <p class="hint">Text layouts that start at the playhead. Tap the text on the timeline to change the words.</p>
         <div id="tpl-list"></div>
       </div>
       <div id="tab-music" class="tab" hidden>
@@ -111,6 +111,14 @@
       <div id="playhead"></div>
     </div>
   </section>
-  <div id="toast" hidden></div>
+  <div id="exporting" hidden>
+    <div class="box">
+      <strong>Making your video <span id="ex-pct">0%</span></strong>
+      <progress id="ex-bar" max="1" value="0"></progress>
+      <p class="hint" id="ex-note"></p>
+      <button id="ex-cancel" class="wide">Cancel</button>
+    </div>
+  </div>
+  <div id="toast" role="status" hidden></div>
 </body>
 </html>
